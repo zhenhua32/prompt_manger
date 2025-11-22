@@ -42,19 +42,25 @@ const PromptForm = ({ initialData, onSave }) => {
 
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">Model</label>
-        <select
+        <input
+          type="text"
           name="model"
+          list="model-options"
           value={formData.model}
           onChange={handleChange}
           className="w-full p-2 border rounded focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-        >
-          <option value="GPT-4">GPT-4</option>
-          <option value="GPT-3.5">GPT-3.5</option>
-          <option value="DALL·E">DALL·E</option>
-          <option value="Midjourney">Midjourney</option>
-          <option value="Claude">Claude</option>
-          <option value="Other">Other</option>
-        </select>
+          placeholder="Select or type a model name"
+        />
+        <datalist id="model-options">
+          <option value="GPT-4" />
+          <option value="GPT-3.5" />
+          <option value="DALL·E" />
+          <option value="Midjourney" />
+          <option value="Claude" />
+          <option value="Gemini" />
+          <option value="Llama" />
+          <option value="Stable Diffusion" />
+        </datalist>
       </div>
 
       <div>
