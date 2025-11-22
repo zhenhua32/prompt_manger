@@ -7,6 +7,19 @@ export const usePrompts = () => {
 
   useEffect(() => {
     loadPrompts();
+
+    // Listen for storage changes to sync across contexts (popup <-> content script)
+    if (typeof chrome !== 'undefined' && chrome.storage && chrome.storage.onChanged) {
+      const handleStorageChange = (changes, area) => {
+        if (area === 'local' && changes.prompts) {
+          setPrompts(changes.prompts.newValue || []);
+        }
+      };
+      chrome.storage.onChanged.addListener(handleStorageChange);
+      return () => {
+        chrome.storage.onChanged.removeListener(handleStorageChange);
+      };
+    }
   }, []);
 
   const loadPrompts = async () => {
