@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Copy, Edit2, Trash2, Check } from 'lucide-react';
+import { Copy, Edit2, Trash2, Check, CopyPlus } from 'lucide-react';
 
-const PromptItem = ({ prompt, onEdit, onDelete, isSelected, onToggleSelect, onFilter }) => {
+const PromptItem = ({ prompt, onEdit, onDelete, isSelected, onToggleSelect, onFilter, onClone }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -59,6 +59,13 @@ const PromptItem = ({ prompt, onEdit, onDelete, isSelected, onToggleSelect, onFi
             title="Edit"
           >
             <Edit2 size={16} />
+          </button>
+          <button 
+            onClick={() => onClone(prompt)} 
+            className="p-1.5 text-gray-400 hover:text-indigo-600 hover:bg-gray-50 rounded"
+            title="Clone"
+          >
+            <CopyPlus size={16} />
           </button>
           <button 
             onClick={() => onDelete(prompt.id)} 

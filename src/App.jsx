@@ -21,6 +21,16 @@ function App() {
     setView('form');
   };
 
+  const handleCloneClick = (prompt) => {
+    // Create a copy without ID and createdAt
+    const { id, createdAt, ...rest } = prompt;
+    setEditingPrompt({
+      ...rest,
+      title: `${rest.title} (Copy)`
+    });
+    setView('form');
+  };
+
   const handleToggleSelect = (id) => {
     setSelectedIds(prev => 
       prev.includes(id) ? prev.filter(pid => pid !== id) : [...prev, id]
@@ -37,7 +47,7 @@ function App() {
   };
 
   const handleSave = async (data) => {
-    if (editingPrompt) {
+    if (editingPrompt && editingPrompt.id) {
       await editPrompt(editingPrompt.id, data);
     } else {
       await addPrompt(data);
@@ -137,6 +147,7 @@ function App() {
             <PromptList 
               prompts={filteredPrompts} 
               onEdit={handleEditClick} 
+              onClone={handleCloneClick}
               onDelete={removePrompt}
               selectedIds={selectedIds}
               onToggleSelect={handleToggleSelect}
