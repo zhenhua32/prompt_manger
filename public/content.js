@@ -49,13 +49,14 @@ function createPickerIframe() {
     left: 50%;
     transform: translate(-50%, -50%);
     width: 400px;
-    height: 500px;
+    height: 0;
     border: none;
     border-radius: 8px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.2);
     z-index: 10000;
     display: none;
     background: transparent;
+    transition: height 0.2s ease-out;
   `;
   document.body.appendChild(iframe);
   
@@ -165,6 +166,10 @@ window.addEventListener('message', (event) => {
     hidePicker();
   } else if (event.data.type === 'CLOSE_PICKER') {
     hidePicker();
+  } else if (event.data.type === 'RESIZE_PICKER') {
+    if (pickerIframe) {
+      pickerIframe.style.height = `${event.data.height}px`;
+    }
   }
 });
 

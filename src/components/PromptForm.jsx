@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const PromptForm = ({ initialData, onSave }) => {
   const [formData, setFormData] = useState(initialData || {
@@ -14,7 +14,7 @@ const PromptForm = ({ initialData, onSave }) => {
   };
 
   const handleSubmit = (e) => {
-    e.preventDefault();
+    if (e) e.preventDefault();
     const tagsArray = typeof formData.tags === 'string' 
       ? formData.tags.split(',').map(t => t.trim()).filter(t => t)
       : formData.tags;
@@ -24,6 +24,18 @@ const PromptForm = ({ initialData, onSave }) => {
       tags: tagsArray
     });
   };
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+        e.preventDefault();
+        handleSubmit();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [formData, onSave]);
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 bg-white p-4 rounded-lg shadow-sm">
