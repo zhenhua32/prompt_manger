@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "AI Prompt Manager",
+  "version": "1.0.0",
+  "description": "Manage and quickly access your AI prompts.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "AI Prompt Manager"
+  }
+}
