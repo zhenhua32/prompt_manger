@@ -9,6 +9,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         popup: 'index.html',
+        picker: 'picker.html',
       },
     },
   },
