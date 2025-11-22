@@ -75,8 +75,13 @@ function App() {
   const filteredPrompts = prompts.filter(p => 
     p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
     p.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (p.model && p.model.toLowerCase().includes(searchQuery.toLowerCase())) ||
     (p.tags && p.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase())))
   );
+
+  const handleFilter = (term) => {
+    setSearchQuery(term);
+  };
 
   return (
     <div className="flex flex-col h-full bg-gray-50 text-gray-900">
@@ -137,6 +142,7 @@ function App() {
               onToggleSelect={handleToggleSelect}
               onReorder={reorderPrompts}
               isDragEnabled={!searchQuery}
+              onFilter={handleFilter}
             />
           </>
         ) : (

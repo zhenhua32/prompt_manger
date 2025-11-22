@@ -8,6 +8,7 @@ hooks/: 自定义 Hooks (usePrompts)
 utils/: 工具函数 (storage)
 public: 静态资源 (manifest.json)
 dist: 构建产物 (用于加载到 Chrome)
+
 已实现功能
 Prompt 管理:
 创建/编辑: 点击 "+" 按钮添加，点击编辑图标修改。
@@ -29,8 +30,8 @@ Prompt 管理:
 构建项目 (我已经为你运行了构建命令，dist 目录已准备好):
 如果你需要重新构建，请运行:
 
-
 npm run build
+
 加载到 Chrome:
 
 打开 Chrome 浏览器，在地址栏输入 chrome://extensions/ 并回车。

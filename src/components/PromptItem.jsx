@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Copy, Edit2, Trash2, Check } from 'lucide-react';
 
-const PromptItem = ({ prompt, onEdit, onDelete, isSelected, onToggleSelect }) => {
+const PromptItem = ({ prompt, onEdit, onDelete, isSelected, onToggleSelect, onFilter }) => {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = () => {
@@ -24,14 +24,23 @@ const PromptItem = ({ prompt, onEdit, onDelete, isSelected, onToggleSelect }) =>
             <h3 className="font-semibold text-gray-800">{prompt.title}</h3>
             <div className="flex flex-wrap gap-1 mt-1">
             {prompt.model && (
-              <span className="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded">
+              <button 
+                onClick={() => onFilter(prompt.model)}
+                className="text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded hover:bg-blue-200 transition-colors"
+                title="Filter by model"
+              >
                 {prompt.model}
-              </span>
+              </button>
             )}
             {prompt.tags && prompt.tags.map((tag, index) => (
-              <span key={index} className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded">
+              <button 
+                key={index} 
+                onClick={() => onFilter(tag)}
+                className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded hover:bg-gray-200 transition-colors"
+                title="Filter by tag"
+              >
                 {tag}
-              </span>
+              </button>
             ))}
           </div>
         </div>

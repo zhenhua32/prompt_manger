@@ -2,7 +2,7 @@ import React from 'react';
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd';
 import PromptItem from './PromptItem';
 
-const PromptList = ({ prompts, onEdit, onDelete, selectedIds, onToggleSelect, onReorder, isDragEnabled }) => {
+const PromptList = ({ prompts, onEdit, onDelete, selectedIds, onToggleSelect, onReorder, isDragEnabled, onFilter }) => {
   if (prompts.length === 0) {
     return (
       <div className="text-center text-gray-500 mt-10">
@@ -28,6 +28,7 @@ const PromptList = ({ prompts, onEdit, onDelete, selectedIds, onToggleSelect, on
             onDelete={onDelete}
             isSelected={selectedIds.includes(prompt.id)}
             onToggleSelect={onToggleSelect}
+            onFilter={onFilter}
           />
         ))}
       </div>
@@ -57,6 +58,7 @@ const PromptList = ({ prompts, onEdit, onDelete, selectedIds, onToggleSelect, on
                       onDelete={onDelete}
                       isSelected={selectedIds.includes(prompt.id)}
                       onToggleSelect={onToggleSelect}
+                      onFilter={onFilter}
                     />
                   </div>
                 )}
